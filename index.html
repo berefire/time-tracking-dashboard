@@ -15,8 +15,8 @@
 
   <title>Frontend Mentor | Time tracking dashboard</title>
 
-  <script type="module" crossorigin src="/time-tracking-dashboard/assets/index-DPvuSFaQ.js"></script>
-  <link rel="stylesheet" crossorigin href="/time-tracking-dashboard/assets/index-Bp8mVkS9.css">
+  <script type="module" crossorigin src="/time-tracking-dashboard/assets/index-CSOOFh4D.js"></script>
+  <link rel="stylesheet" crossorigin href="/time-tracking-dashboard/assets/index-BpOns7Rm.css">
 </head>
 
 <body>
@@ -55,6 +55,12 @@
 
       <section class="activities" aria-labelledby="activities-label">
         <h2 id="activities-label" class="sr-only">Recent Activities</h2>
+
+        <div class="dashboard-error cluster box-sm" id="dashboard-error" hidden>
+          <p class="dashboard-error__message" role="alert"></p>
+          <button type="button" class="dashboard-error__retry">Try again</button>
+        </div>
+
         <ul class="activities__list">
           <li class="activity activity--work" data-activity="work">
             <article class="activity__card" aria-labelledby="activity-work-title">
