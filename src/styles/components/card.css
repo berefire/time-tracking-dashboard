@@ -40,6 +40,12 @@
     color: var(--fc-previous-time);
   }
 
+  .activity-options__btn:focus-visible {
+    outline: 0.125em solid Highlight;
+    outline-offset: 0.1875em;
+    border-radius: var(--br-card);
+  }
+
   @media (min-width: 48em) {
     .activity__time-container {
       flex-direction: column;

@@ -42,6 +42,7 @@
     font-weight: var(--fw-regular);
     line-height: var(--lh-time-button);
     color: var(--fc-buttons);
+    transition: color 150ms ease;
   }
 
   .time-button__input {
@@ -56,11 +57,15 @@
 
   .time-button__input:checked + .time-button--visual {
     color: var(--fc-button-selected);
+    text-decoration: underline;
+    text-decoration-thickness: 0.125em;
+    text-underline-offset: 0.35em;
   }
 
   .time-button__input:focus-visible + .time-button--visual {
     outline: 0.125em solid Highlight;
     outline-offset: 0.1875em;
+    border-radius: var(--br-card);
   }
 
   .time-button__input:hover + .time-button--visual    {
