@@ -18,5 +18,7 @@
         --fc-previous-time: var(--navy-200);
         --fc-options-icon: var(--navy-200);
         --bg-border: var(--white);
+
+        --bg-error: var(--red-400);
     }
 }

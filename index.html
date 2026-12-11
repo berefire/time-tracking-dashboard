@@ -54,6 +54,12 @@
 
       <section class="activities" aria-labelledby="activities-label">
         <h2 id="activities-label" class="sr-only">Recent Activities</h2>
+
+        <div class="dashboard-error cluster box-sm" id="dashboard-error" hidden>
+          <p class="dashboard-error__message" role="alert"></p>
+          <button type="button" class="dashboard-error__retry">Try again</button>
+        </div>
+
         <ul class="activities__list">
           <li class="activity activity--work" data-activity="work">
             <article class="activity__card" aria-labelledby="activity-work-title">

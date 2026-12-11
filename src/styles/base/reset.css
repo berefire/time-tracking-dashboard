@@ -59,4 +59,8 @@
     background: none;
     appearance: none;
   }
+
+  [hidden] {
+    display: none !important;
+  }
 }

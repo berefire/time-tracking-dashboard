@@ -1,6 +1,7 @@
 import { ACTIVITY_MAP } from "./dashboard.mapper.js";
 
 let elements = {};
+let errorEls = {};
 
 export function initView() {
   // Build a safe map of elements and throw helpful errors in dev
@@ -26,7 +27,11 @@ export function initView() {
         const fallback = document.createElement("span"); // lightweight fallback node
         return [
           key,
-          { currentTime: current || fallback, previousTime: previous || fallback, labelTime: label || fallback },
+          {
+            currentTime: current || fallback,
+            previousTime: previous || fallback,
+            labelTime: label || fallback,
+          },
         ];
       }
 
@@ -36,6 +41,13 @@ export function initView() {
       ];
     }),
   );
+
+  const container = document.getElementById("dashboard-error");
+  errorEls = {
+    container,
+    message: container?.querySelector(".dashboard-error__message"),
+    retry: container?.querySelector(".dashboard-error__retry"),
+  };
 }
 
 const LABELS = {
@@ -72,4 +84,21 @@ export function render(state) {
     actions.previousTime.textContent = data.previous;
     actions.labelTime.textContent = LABELS[state.timeframe];
   });
+}
+
+export function renderError({ message, onRetry}) {
+  const { container, message: messageEl, retry } = errorEls;
+  if (!container || !messageEl || !retry) return;
+
+  container.hidden = false;
+  messageEl.textContent = message;
+  retry.disabled = false;
+}
+
+export function clearError() {
+  const { container, message: messageEl, retry } = errorEls;
+  if (!container) return;
+
+  container.hidden = true;
+  if(messageEl) messageEl.textContent = "";
 }

@@ -1,6 +1,6 @@
 import { fetchDashboardData } from "./dashboard.service";
 import { state, setData, setTimeframe } from "./dashboard.state";
-import { render, initView } from "./dashboard.view";
+import { render, initView, renderError, clearError } from "./dashboard.view";
 import { TIMEFRAME_LABELS } from "./dashboard.constants";
 
 
@@ -23,15 +23,30 @@ function announceTimeframe(timeframe) {
   statusEl.textContent = `Timeframe set to ${TIMEFRAME_LABELS[timeframe]}. Activity times updated.`;
 }
 
-export async function initDashboard() {
+export async function loadDashboard() {
   initView();
   try {
     const data = await fetchDashboardData();
     setData(data);
+    clearError();
     render(state);
   } catch (error) {
-    console.error("Failed to initialize dashboard:", error);
+    console.error("Failed to load dashboard data:", error);
+    renderError({
+      message: "We couldn't load your activity data. Please try again.",
+      onRetry: loadDashboard,
+    })
   }
+}
+
+
+export async function initDashboard() {
+  initView();
+  await loadDashboard();
+}
+
+export function retryDashboard() {
+  loadDashboard();
 }
 
 export function updateTimeframe(timeframe) {

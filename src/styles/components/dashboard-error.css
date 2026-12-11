@@ -1,0 +1,33 @@
+.dashboard-error {
+    display: grid;
+    grid-column: 1/-1;
+    place-content: center;
+    text-align: center;
+    justify-items: center;
+
+    color: var(--fc-body);
+    background-color: var(--bg-error);
+    border-radius: var(--br-card);
+    margin-bottom: var(--gap-profile-card);
+}
+
+.dashboard-error__retry {
+    width: max-content;
+    font: inherit;
+    color: inherit;
+    background-color: transparent;
+    border: 0.0625rem solid currentColor;
+    border-radius: var(--br-card);
+    padding-block: var(--padding-block-button-error);
+    padding-inline: var(--padding-inline-button-error);
+    cursor: pointer;
+}
+
+.dashboard-error__retry:hover {
+    background-color: color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.dashboard-error__retry:focus-visible {
+    outline: 0.125rem solid currentColor;
+    outline-offset: 0.125rem;
+}
