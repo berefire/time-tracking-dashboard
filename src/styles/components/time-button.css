@@ -64,7 +64,7 @@
   }
 
   .time-button__input:hover + .time-button--visual    {
-    color: var(--fc-button-hover);
+    color: var(--fc-button-selected);
   }
 
   @media (min-width: 48em) {
